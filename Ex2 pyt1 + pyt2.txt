@@ -1,0 +1,194 @@
+The challenge increases the complexity of your existing exercises by combining familiar concepts. It deliberately
+does not introduce new Python topics.
+Allowed concepts
+• input() and print()
+• Variables and basic strings, integers, floats, and Boolean values
+• int(), float(), str() where needed, type(), and len()
+• Arithmetic operators: +, -, *, /, and %
+• Comparison operators: ==, !=, >, <, >=, and <=
+• Logical operators: and, or, and not
+• Boolean values: True and False
+.
+Question 1: Smart User Registration & Profile Analyzer
+Difficulty: 1/10
+Scenario: You are developing a registration system for a new online platform. Collect the user's first name, last
+name, age, city, monthly income, and whether they are a student (True/False).
+• Combine first name and last name into one full-name variable.
+• Calculate the user's age after 5 years.
+• Calculate their estimated annual income.
+• Calculate the number of characters in their full name.
+• Create a Boolean variable checking whether the user is 18 or older.
+• Create another Boolean variable checking whether their annual income exceeds 1,000,000.
+• Print a complete user profile.
+• Print the data type of age, income, and student status.
+Challenge: Make the final output resemble a professional registration report rather than a collection of unrelated
+print statements.
+code:
+print( "Hello user, you are to provide the following details, first name, last name, age, city, income, and your student status.")
+fname = input("Please Enter your first name:")
+lname = input("Please Enter your last name:")
+age = int(input("Please Enter your age:"))
+city = input("Please Enter your city:")
+income = int(input("Please Enter your income:"))
+student = bool(input(" Are you a student? Y|N :"))
+print("Now calculating.....")
+age5= age+5
+annual= int(income*12)
+age18 = bool(age>=18)
+salary=bool(annual>=1000000)
+tincome=type(income)
+tage=type(age)
+tstatus=type(student)
+print("All calculations done!")
+print(" ---------- User Profile ----------")
+print( "name: ", fname + lname)
+print( "age: ", age)
+print( "city: ", city)
+print( "Monthly Income: ", income)
+print( "Annual income: ", annual)
+print( "Student status: ", student)
+print( "Your income exceeds 1000000: ", salary)
+print( "Your age is greater than 18:", age18)
+print(" -------- User Profile End --------")
+print(" Type of variable age: ", tage)
+print( "Type of variable income: ", tincome)
+print("Type of variable student status: ", tstatus)
+print( "Thank you for using this program!")
+.
+.
+.
+Question 2: Advanced Shopping Cart & Discount Calculator
+Difficulty: 2/10
+Scenario: A shopping website needs a basic checkout calculator. Ask for the name, price, and quantity of three
+products.
+• Calculate the total cost of each product and the subtotal of all products.
+• Calculate an 8% discount on the subtotal.
+• Calculate 5% sales tax on the discounted subtotal.
+• Calculate the final payable amount.
+• Create Boolean checks: subtotal greater than 10,000; discount greater than 500; final bill less than 20,000; total
+quantity greater than or equal to 5.
+• Calculate how much money the customer saved compared with the original subtotal after accounting for the
+discount and tax.
+• Print a complete shopping receipt containing product names, quantities, prices, subtotal, discount, tax, and final
+payment.
+code:
+name= input("Enter the name of the product: ")
+price= float(input("Enter the price of the product: "))
+quantity=int(input("Enter the quantity of the product: "))
+cost= float(price*quantity)
+discount= float(cost*0.08)
+tax=float(discount*0.05)
+subtotal_cost=float(cost-discount+tax)
+check1= bool(subtotal_cost>10000)
+check2= bool(discount>500)
+check3=bool(subtotal_cost<20000)
+saved= float(subtotal_cost - cost)
+print(" ---------- User Receipt ----------")
+print(" Item name: ",name)
+print(" Item cost: ", price)
+print(" Item quantity: ", quantity)
+print(" Total items cost: ", cost)
+print(" Item discount: ", discount)
+print(" Item tax: ", tax)
+print(" Item total bill: ", subtotal_cost)
+print(" Your bill was greater than 10000: ", check1)
+print(" Your bill was less than 20000: ", check3)
+print(" Your discount was greater than 500: ", check2)
+print("You have saved : ", saved)
+print(" ---------- User Receipt ----------")
+.
+.
+.
+Question 3: Personal Fitness & Body Measurement Analyzer
+Difficulty: 4/10
+Scenario: A fitness application collects basic body measurements and calculates fitness-related statistics. Ask for
+name, age, weight in kilograms, height in centimeters, daily walking steps, daily water consumption in litres, and
+daily workout duration in minutes.
+Calculations
+• Convert height from centimeters to meters.
+• Calculate BMI: BMI = Weight / (Height × Height).
+• Estimate distance walked using an average step length of 0.75 meters: Distance = Steps × 0.75. Convert the
+result into kilometers.
+• Calculate weekly workout duration, assuming 6 workout days per week.
+• Calculate weekly water consumption, assuming the same amount is consumed every day.
+Boolean checks
+• Is BMI greater than or equal to 25?
+• Is daily walking above 8,000 steps?
+• Is daily water consumption greater than or equal to 3 litres?
+• Is weekly workout duration greater than 300 minutes?
+• Is the user younger than 30?
+• Print all measurements, calculated results, and Boolean checks in a fitness summary.
+code:
+name= input("Enter your name: "))
+age= int(input("Enter your age: "))
+height= float(input("Enter your height in centimeters: "))
+weight= float(input("Enter your weight in kilograms: "))
+steps= int(input("Enter your daily walking steps: "))
+water= float(input("Enter your daily water consumption in litres: "))
+workout= int(input("Enter your daily workout minutes: "))
+height2=float(height*100)
+bmi= float(weight/(height**2))
+distance=float((steps*0.75)/1000)
+workout_weekly=int(workout*6)
+water_weekly=float(water*6)
+check1= bool(bmi>=25)
+check2= bool(steps>8000)
+check3=bool(water>3)
+check4= bool(workout_weekly>300)
+check5= bool(age<30)
+print(" ---------- Fitness Summary ----------")
+print("User name: ", name)
+print("User age: ", age)
+print("User weight: ", weight)
+print("User height cm: ", height)
+print("User daily steps: ", steps)
+print("User daily water (L): ",water)
+print("USer daily workout (min): ", workout)
+print("User height in meters: ", height2)
+print("USer BMI: ",bmi)
+print("User covered distance daily km: ", distance)
+print("User weekly workout hours: ", workout_weekly/60)
+print("User weekly water consumption: ", water_weekly)
+print(" Is user BMI greater than 25: ", check1)
+print(" Is user steps greater than 8000: ", check2)
+print(" Is user drinking more water than 3 litres: ", check3)
+print(" Is user weekly workout more than 300 min: ", check4)
+print(" Is user age less than 30: ", check5)
+print(" ---------- Fitness Summary ----------")
+.
+.
+.
+Question 4: Advanced Salary & Tax Estimator
+Difficulty: 5/10
+Scenario: A company wants a basic salary calculator. Collect employee name, employee ID, basic monthly salary,
+monthly house allowance, monthly transport allowance, monthly medical allowance, and monthly bonus.
+• Calculate total monthly allowances and gross monthly salary.
+• Calculate annual gross salary.
+• Calculate annual bonus, assuming the monthly bonus is received every month.
+• Calculate annual gross income including bonuses.
+• Estimate annual tax at 12%.
+• Calculate annual income after estimated tax and average monthly income after tax.
+• Create Boolean checks: annual gross income greater than 1,500,000; annual tax greater than 100,000; basic
+salary more than 60% of gross monthly salary; annual income after tax greater than 1,000,000.
+• Print a salary statement with employee details, monthly earnings, annual earnings, tax deductions, and estimated
+take-home income.
+code:
+name=input("Enter employee name: ")
+ID=input("Enter employee ID: ")
+basic=float(input("Enter employee salary basic: "))
+house=float(input("Enter employee house allowance: "))
+transport=float(input("Enter employee transport allowance: "))
+medical=float(input("Enter employee medical allowance: "))
+bonus=float(input("Enter employee bonus: "))
+total= float(basic + house + transport + medical + bonus)
+annual= float(basic*12)
+annual_bonus=float(bonus*12)
+annual_total=float(total*12)
+annual_tax=float(annual_total*0.12)
+annual_after_tax=float(annual_total-annual_tax)
+monthly_after_tax=float(annual_after_tax/12)
+check1= bool(annual_total>1500000)
+check2= bool(annual_tax>100000)
+check3 = bool(basic>0.6*total)
+check4 = bool(annual_after_tax>1000000)
+
